@@ -1,8 +1,27 @@
+<div align="center">
+
+<img src="assets/hero.svg" alt="DeepSeek V4.1 Flash on a Mac Studio: boot log, DSpark guesses and 77 tok/s decode" width="100%">
+
 # DeepSeek V4.1 Flash 1214 on a Mac Studio
 
-**A 763B-parameter frontier model, full 1M-token context, ~60–80 tok/s decode, running locally on one desktop.**
+**A 763B-parameter frontier model. Full 1M-token context. ~60–80 tok/s. One desktop, no cloud.**
 
-A tested recipe for serving DeepSeek-V4.1-Flash-1214 on a **Mac Studio (M5 Ultra, 512 GB unified memory)** as a persistent OpenAI-compatible endpoint for coding agents. The weights are kept exactly as published (native FP4/FP8, no requantization). It keeps the 189 GiB Engram tables on the SSD and uses the embedded DSpark multi-token prediction (MTP) head to roughly double decode speed.
+![Model](https://img.shields.io/badge/model-763B%20·%20FP4%2FFP8-338ced?style=for-the-badge)
+![Context](https://img.shields.io/badge/context-1M%20tokens-338ced?style=for-the-badge)
+![Decode](https://img.shields.io/badge/decode-77%20tok%2Fs-0aac23?style=for-the-badge)
+![Concurrent](https://img.shields.io/badge/32%20streams-169%20tok%2Fs-0aac23?style=for-the-badge)
+<br>
+![Hardware](https://img.shields.io/badge/M5%20Ultra-512%20GB-333333?style=for-the-badge&logo=apple&logoColor=white)
+![Engine](https://img.shields.io/badge/oMLX-0.8.5-333333?style=for-the-badge)
+![API](https://img.shields.io/badge/API-OpenAI%20compatible-333333?style=for-the-badge)
+
+[Speeds](#speeds) · [Thinking modes](#three-thinking-modes-one-copy-of-the-weights) · [Recipe](#recipe) · [Using it](#using-it)
+
+</div>
+
+---
+
+A tested recipe for serving DeepSeek-V4.1-Flash-1214 on a **Mac Studio (M5 Ultra, 512 GB unified memory)** as a persistent OpenAI-compatible endpoint for coding agents. The weights stay exactly as published (native FP4/FP8, no requantization). The 189 GiB of Engram tables live on the SSD, and the embedded **DSpark** multi-token prediction head roughly **doubles decode speed**.
 
 | | |
 |---|---|
@@ -33,6 +52,8 @@ All measured on the endpoint itself (M5 Ultra, 512 GB, macOS 27.2), with `bench/
 
 ### Decode, one request
 
+<img src="assets/decode.svg" alt="Decode tok/s: code 77, agent turn 60, prose 52, without DSpark about 28" width="100%">
+
 | Workload | tok/s | Note |
 |---|---|---|
 | Code generation (streamed) | **77–83** | Code is predictable, so DSpark guesses are kept more often |
@@ -49,6 +70,8 @@ timing[backbone=56139.6ms mtp=2611.7ms ...]
 ```
 
 ### Concurrency (coding prompts, low reasoning effort, 1,024 output tokens each)
+
+<img src="assets/concurrency.svg" alt="Combined tok/s by concurrent requests: 1→63, 4→85, 8→127, 16→165, 24→154, 32→169" width="100%">
 
 | Concurrent | Combined tok/s | Per stream | Mean / max TTFT |
 |---|---|---|---|
@@ -217,3 +240,7 @@ bench/results/                  raw benchmark JSON
 - `sudo sysctl iogpu.wired_limit_mb=498073` raises the Metal cap from 480 to ~498 GB. It wasn't needed at the measured load and doesn't survive a reboot.
 - Benchmark fixed DSpark depths (2, 3 or 4) against the adaptive default on your own workload.
 - Upgrade to oMLX 0.8.6 once it's stable, then rerun `validate.py` to compare.
+
+---
+
+<div align="center"><sub>Animations are plain SVG + CSS in <code>assets/</code>. Every number comes from the live endpoint; the no-DSpark figure is an estimate.</sub></div>
