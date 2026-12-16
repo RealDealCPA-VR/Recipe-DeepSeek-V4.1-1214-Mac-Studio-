@@ -1,0 +1,86 @@
+{
+ "base": "http://127.0.0.1:8000",
+ "mem_idle": {
+  "wired_gb": 316.4,
+  "compressed_gb": 0.2,
+  "free_gb": 21.6,
+  "omlx_rss_gb": 310.8
+ },
+ "concurrency": {
+  "1": {
+   "concurrent": 1,
+   "wall_s": 16.2,
+   "total_tokens": 1024,
+   "aggregate_tok_per_s": 63.0,
+   "per_stream_tok_per_s": 70.0,
+   "mean_ttft_s": 0.4,
+   "max_ttft_s": 0.4,
+   "peak_mem": {
+    "wired_gb": 316.8,
+    "compressed_gb": 0.2,
+    "free_gb": 21.1,
+    "omlx_rss_gb": 311.2
+   }
+  },
+  "4": {
+   "concurrent": 4,
+   "wall_s": 40.6,
+   "total_tokens": 3464,
+   "aggregate_tok_per_s": 85.4,
+   "per_stream_tok_per_s": 26.8,
+   "mean_ttft_s": 2.31,
+   "max_ttft_s": 3.35,
+   "peak_mem": {
+    "wired_gb": 317.3,
+    "compressed_gb": 0.2,
+    "free_gb": 19.5,
+    "omlx_rss_gb": 314.0
+   }
+  },
+  "8": {
+   "concurrent": 8,
+   "wall_s": 62.9,
+   "total_tokens": 7991,
+   "aggregate_tok_per_s": 127.0,
+   "per_stream_tok_per_s": 17.3,
+   "mean_ttft_s": 1.75,
+   "max_ttft_s": 4.11,
+   "peak_mem": {
+    "wired_gb": 317.5,
+    "compressed_gb": 0.2,
+    "free_gb": 17.2,
+    "omlx_rss_gb": 319.5
+   }
+  },
+  "16": {
+   "concurrent": 16,
+   "wall_s": 93.3,
+   "total_tokens": 15367,
+   "aggregate_tok_per_s": 164.6,
+   "per_stream_tok_per_s": 11.3,
+   "mean_ttft_s": 2.7,
+   "max_ttft_s": 7.07,
+   "peak_mem": {
+    "wired_gb": 317.8,
+    "compressed_gb": 0.2,
+    "free_gb": 15.1,
+    "omlx_rss_gb": 323.3
+   }
+  },
+  "24": {
+   "concurrent": 24,
+   "wall_s": 142.1,
+   "total_tokens": 23074,
+   "aggregate_tok_per_s": 162.4,
+   "per_stream_tok_per_s": 13.9,
+   "mean_ttft_s": 28.2,
+   "max_ttft_s": 93.58,
+   "peak_mem": {
+    "wired_gb": 317.8,
+    "compressed_gb": 0.2,
+    "free_gb": 14.0,
+    "omlx_rss_gb": 326.4
+   }
+  }
+ }
+}

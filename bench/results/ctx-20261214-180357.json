@@ -1,0 +1,83 @@
+{
+ "base": "http://127.0.0.1:8000",
+ "mem_idle": {
+  "wired_gb": 316.4,
+  "compressed_gb": 0.2,
+  "free_gb": 10.0,
+  "omlx_rss_gb": 0.0
+ },
+ "context": {
+  "8192": {
+   "pass": true,
+   "answer": "641344",
+   "ttft_s": 2.8,
+   "prefill_tok_per_s": 2914,
+   "mem_before": {
+    "wired_gb": 316.4,
+    "compressed_gb": 0.2,
+    "free_gb": 10.0,
+    "omlx_rss_gb": 0.0
+   },
+   "mem_after": {
+    "wired_gb": 316.7,
+    "compressed_gb": 0.2,
+    "free_gb": 18.7,
+    "omlx_rss_gb": 0.0
+   }
+  },
+  "32768": {
+   "pass": true,
+   "answer": "309798",
+   "ttft_s": 8.5,
+   "prefill_tok_per_s": 3845,
+   "mem_before": {
+    "wired_gb": 316.5,
+    "compressed_gb": 0.2,
+    "free_gb": 18.9,
+    "omlx_rss_gb": 0.0
+   },
+   "mem_after": {
+    "wired_gb": 316.8,
+    "compressed_gb": 0.2,
+    "free_gb": 19.4,
+    "omlx_rss_gb": 0.0
+   }
+  },
+  "131072": {
+   "pass": true,
+   "answer": "525554",
+   "ttft_s": 27.4,
+   "prefill_tok_per_s": 4781,
+   "mem_before": {
+    "wired_gb": 316.5,
+    "compressed_gb": 0.2,
+    "free_gb": 19.6,
+    "omlx_rss_gb": 0.0
+   },
+   "mem_after": {
+    "wired_gb": 317.0,
+    "compressed_gb": 0.2,
+    "free_gb": 19.5,
+    "omlx_rss_gb": 0.0
+   }
+  },
+  "262144": {
+   "pass": true,
+   "answer": "395772",
+   "ttft_s": 51.8,
+   "prefill_tok_per_s": 5061,
+   "mem_before": {
+    "wired_gb": 316.6,
+    "compressed_gb": 0.2,
+    "free_gb": 19.9,
+    "omlx_rss_gb": 0.0
+   },
+   "mem_after": {
+    "wired_gb": 317.2,
+    "compressed_gb": 0.2,
+    "free_gb": 19.4,
+    "omlx_rss_gb": 0.0
+   }
+  }
+ }
+}

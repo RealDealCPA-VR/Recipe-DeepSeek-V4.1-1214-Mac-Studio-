@@ -1,0 +1,41 @@
+{
+ "base": "http://127.0.0.1:8000",
+ "mem_idle": {
+  "wired_gb": 8.1,
+  "compressed_gb": 0.2,
+  "free_gb": 8.2,
+  "omlx_rss_gb": 309.6
+ },
+ "concurrency": {
+  "24": {
+   "concurrent": 24,
+   "wall_s": 150.1,
+   "total_tokens": 23167,
+   "aggregate_tok_per_s": 154.3,
+   "per_stream_tok_per_s": 7.0,
+   "mean_ttft_s": 4.38,
+   "max_ttft_s": 7.01,
+   "peak_mem": {
+    "wired_gb": 318.2,
+    "compressed_gb": 0.2,
+    "free_gb": 8.1,
+    "omlx_rss_gb": 315.6
+   }
+  },
+  "32": {
+   "concurrent": 32,
+   "wall_s": 180.7,
+   "total_tokens": 30540,
+   "aggregate_tok_per_s": 169.0,
+   "per_stream_tok_per_s": 5.8,
+   "mean_ttft_s": 3.16,
+   "max_ttft_s": 7.87,
+   "peak_mem": {
+    "wired_gb": 319.7,
+    "compressed_gb": 0.2,
+    "free_gb": 8.1,
+    "omlx_rss_gb": 329.5
+   }
+  }
+ }
+}

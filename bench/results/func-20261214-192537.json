@@ -1,0 +1,96 @@
+{
+ "base": "http://127.0.0.1:8000",
+ "mem_idle": {
+  "wired_gb": 8.2,
+  "compressed_gb": 2.0,
+  "free_gb": 8.2,
+  "omlx_rss_gb": 308.1
+ },
+ "functional": {
+  "models": [
+   "deepseek-v4.1-flash"
+  ],
+  "reasoning": {
+   "pass": true,
+   "answer_tail": "245",
+   "reasoning_chars": 296,
+   "usage": {
+    "prompt_tokens": 79,
+    "completion_tokens": 86,
+    "total_tokens": 165,
+    "input_tokens": 79,
+    "output_tokens": 86,
+    "prompt_tokens_details": {
+     "cached_tokens": 77
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 84
+    },
+    "time_to_first_token": 2.47,
+    "total_time": 3.84,
+    "prompt_eval_duration": 2.47,
+    "generation_duration": 1.37,
+    "prompt_tokens_per_second": 0.81,
+    "generation_tokens_per_second": 62.77
+   },
+   "secs": 3.9
+  },
+  "no_think": {
+   "pass": true,
+   "content": "PONG",
+   "reasoning_chars": 0,
+   "secs": 0.23
+  },
+  "streaming": {
+   "pass": true,
+   "chunks": 334,
+   "ttft_s": 0.06,
+   "total_s": 41.2,
+   "completion_tokens": 3201,
+   "tok_per_s": 77.6
+  },
+  "tool_calls": {
+   "n_calls": 4,
+   "finish_reason": "tool_calls",
+   "calls": [
+    [
+     "get_weather",
+     "{\"city\": \"Tokyo\"}"
+    ],
+    [
+     "get_time",
+     "{\"city\": \"Tokyo\"}"
+    ],
+    [
+     "get_weather",
+     "{\"city\": \"Paris\"}"
+    ],
+    [
+     "get_time",
+     "{\"city\": \"Paris\"}"
+    ]
+   ],
+   "args_valid_json": true,
+   "secs": 2.0,
+   "round_trip_pass": true,
+   "pass": true,
+   "final": "Here's the current conditions for both cities:\n\n**Tokyo**\n- Weather: 18\u00b0C, rain\n- Local time: 02:14\n\n**Paris**\n- Weather: 9\u00b0C, clear\n- Local time: 18:14\n\nNote the 8-hour difference \u2014 it's the middle of the night in Tokyo while it's early evening in Paris."
+  },
+  "tool_calls_stream": {
+   "pass": true,
+   "names": [
+    "get_weather",
+    "get_weather",
+    "get_time",
+    "get_time"
+   ]
+  },
+  "json_schema": {
+   "pass": true,
+   "out": {
+    "capital": "Tokyo",
+    "population_m": 123.3
+   }
+  }
+ }
+}
